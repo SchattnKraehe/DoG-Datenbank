@@ -2089,3 +2089,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     background: rgba(3, 12, 18, 0.88) !important;
 }
 
+/* v2.54.35 – Teamfilter lesbar darstellen */
+#driver-team-filter {
+    background-color: #061118 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(25, 232, 245, 0.4) !important;
+    color-scheme: dark;
+}
+
+#driver-team-filter option {
+    background-color: #111b22 !important;
+    color: #ffffff !important;
+}
