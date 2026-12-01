@@ -2089,12 +2089,40 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
     background: rgba(3, 12, 18, 0.88) !important;
 }
 
-/* v2.54.35 – Teamfilter lesbar darstellen */
+/* v2.54.36 – Teamfilter im DoG-Design */
+.driver-team-filter {
+    height: 38px !important;
+    padding: 0 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 7px !important;
+    background: linear-gradient(180deg, #111214, #0b0c0d) !important;
+    border: 1px solid #484a4d !important;
+    border-radius: 8px !important;
+    color: #ddd !important;
+    font-size: 10px !important;
+}
+
 #driver-team-filter {
-    background-color: #061118 !important;
-    color: #ffffff !important;
-    border: 1px solid rgba(25, 232, 245, 0.4) !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    margin-left: 5px !important;
+    padding: 0 4px !important;
+    background: transparent !important;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #fff !important;
     color-scheme: dark;
+}
+
+.driver-team-filter:focus-within {
+    border-color: #d4af37 !important;
+}
+
+#driver-team-filter option {
+    background: #111214 !important;
+    color: #fff !important;
 }
 
 #driver-team-filter option {
