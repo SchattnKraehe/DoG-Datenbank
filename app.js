@@ -3332,11 +3332,28 @@ function filterDriverSelect(){
 }
 (function(){
   const oldInit=window.initDriverOverview;
+
   window.initDriverOverview=function(){
     if(oldInit)oldInit();
+
     const tf=document.getElementById('driver-team-filter');
-    if(tf){const names=[...new Set((teams||[]).map(t=>typeof t==='string'?t:(t.name||t.team)).filter(Boolean))]; tf.innerHTML='<option value="">Alle</option>'+names.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');}
-    const s=document.getElementById('driver-select'); if(s){s.onchange=function(){openDriver(this.value)};}
+
+    if(tf){
+      const names=[...new Set((teams||[]).map(t=>typeof t==='string'?t:(t.name||t.team)).filter(Boolean))]
+        .sort((a,b)=>a.localeCompare(b,'de'));
+
+      tf.innerHTML=
+        '<option value="">Alle</option>'+
+        names.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('')+
+        '<option disabled>──────────</option>'+
+        '<option value="__FREE_AGENT__">Free Agent</option>'+
+        '<option value="__NOT_AVAILABLE__">Not Available</option>';
+    }
+
+    const s=document.getElementById('driver-select');
+    if(s){
+      s.onchange=function(){openDriver(this.value)};
+    }
   };
 })();
 (function(){
@@ -3349,7 +3366,33 @@ function filterDriverSelect(){
 })();
 
 /* v1.76 driver reference helpers */
-function filterDriverSelect(){const sel=document.getElementById('driver-select');if(!sel)return;const q=(document.getElementById('driver-search')?.value||'').toLowerCase();const team=document.getElementById('driver-team-filter')?.value||'';const current=sel.value;const all=[...new Set((drivers||[]).map(x=>typeof x==='string'?x:(x.name||x.driver)).filter(Boolean))];const rows=all.filter(n=>(!q||n.toLowerCase().includes(q))&&(!team||driverTeam(n)===team));sel.innerHTML=rows.map(n=>`<option value="${esc(n)}">${esc(driverNumber(n)?'#'+driverNumber(n)+' · ':'')}${esc(n)} · ${esc(getStatus(n))}</option>`).join('');if(rows.includes(current))sel.value=current;if(sel.value)openDriver(sel.value)}
+function filterDriverSelect(){
+  const sel=document.getElementById('driver-select');
+  if(!sel)return;
+
+  const q=(document.getElementById('driver-search')?.value||'').toLowerCase();
+  const filter=document.getElementById('driver-team-filter')?.value||'';
+  const current=sel.value;
+
+  const all=[...new Set((drivers||[]).map(x=>typeof x==='string'?x:(x.name||x.driver)).filter(Boolean))];
+
+  const rows=all.filter(n=>{
+    const status=getStatus(n);
+    const roster=currentRosterEntry(n);
+    const searchMatch=!q||n.toLowerCase().includes(q);
+
+    if(filter==='__FREE_AGENT__')return searchMatch&&status==='Free Agent';
+    if(filter==='__NOT_AVAILABLE__')return searchMatch&&status==='Nicht verfügbar';
+    if(filter)return searchMatch&&status==='Stammfahrer'&&roster?.team===filter;
+
+    return searchMatch;
+  });
+
+  sel.innerHTML=rows.map(n=>`<option value="${esc(n)}">${esc(driverNumber(n)?'#'+driverNumber(n)+' · ':'')}${esc(n)} · ${esc(getStatus(n))}</option>`).join('');
+
+  if(rows.includes(current))sel.value=current;
+  if(sel.value)openDriver(sel.value);
+}
 (function(){const oldOpen=window.openDriver;window.openDriver=function(name){const r=oldOpen(name);requestAnimationFrame(()=>{const p=document.querySelector('#driver-profile .profile-hero');if(p)p.style.setProperty('--profile-car-image',`url("${driverStatusImage(name)}")`)});return r}})();
 
 /* DoG RaceHub v2.48 - OCR / Race Editor / Sponsor reminder patch */

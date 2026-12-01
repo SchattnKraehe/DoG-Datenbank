@@ -1999,3 +1999,93 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #dashboard .rc-last-races .rc-podium>div{background:rgba(3,13,18,.35)!important}
 #dashboard .rc-race-dotd{background:rgba(2,10,15,.32)!important}
 #dashboard .rc-race-dotd-art{background:rgba(2,8,12,.30)!important}
+
+
+/* v2.54.33 – Informationskästchen dunkler, Streckenhintergrund bleibt unverändert */
+
+.panel,
+.table-panel,
+.team-card,
+.profile-card,
+.race-card,
+.stat,
+.hero,
+.dashboard-race-grid,
+.rc-panel,
+.rc-winner-block,
+.rc-dotd-panel,
+.calendar-race-card,
+.profile-section,
+.rating,
+.driver-slot,
+.profile-hero,
+.market-current,
+.loan-team-card,
+.loan-table,
+.loan-stat-grid > div {
+    background-color: rgba(5, 15, 22, 0.80) !important;
+}
+
+/* Dashboard: Karten und Ergebnisbereiche */
+#dashboard .rc-winner-block,
+#dashboard .rc-panel,
+#dashboard .rc-dotd-panel {
+    background: rgba(4, 15, 21, 0.78) !important;
+}
+
+#dashboard .rc-last-races .rc-winner-block {
+    background: rgba(3, 14, 20, 0.78) !important;
+}
+
+#dashboard .rc-last-races .rc-podium > div {
+    background: rgba(3, 13, 18, 0.78) !important;
+}
+
+#dashboard .rc-race-dotd {
+    background: rgba(2, 10, 15, 0.78) !important;
+}
+
+/* Tabellen: bessere Abgrenzung der Datenfelder */
+.standings th,
+.standings td {
+    background-color: rgba(5, 15, 22, 0.72);
+}
+
+/* Countdown und Streckenhintergrund bleiben unverändert */
+
+
+/* v2.54.34 – Dashboard deutlich dunkler, Streckenhintergrund bleibt erhalten */
+
+/* Große Rennkarten */
+#dashboard .rc-winner-block {
+    background: rgba(3, 12, 18, 0.94) !important;
+}
+
+/* Dashboard-Hauptkästen */
+#dashboard .rc-panel {
+    background: rgba(3, 12, 18, 0.94) !important;
+}
+
+/* Fahrer des Tages */
+#dashboard .rc-race-dotd {
+    background: rgba(3, 12, 18, 0.94) !important;
+}
+
+/* Podiumsplätze */
+#dashboard .rc-last-races .rc-podium > div {
+    background: rgba(3, 12, 18, 0.94) !important;
+}
+
+/* WM-, KWM- und weitere Unterbereiche */
+#dashboard .rc-compact-block,
+#dashboard .rc-reg-block {
+    background: rgba(3, 12, 18, 0.94) !important;
+}
+
+/* Lesbare Tabellenzeilen */
+#dashboard .rc-table-row,
+#dashboard .rc-market-row,
+#dashboard .rc-calendar-row {
+    background: rgba(3, 12, 18, 0.88) !important;
+}
+
